@@ -1,0 +1,71 @@
+{
+  "build": {
+    "appId": "com.kassy.subriginal",
+    "artifactName": "Subriginal-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "auth-core.js",
+      "app-web/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "AudioVideo",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "AppImage"
+        }
+      ],
+      "syncDesktopName": true
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "arch": [
+            "arm64",
+            "x64"
+          ],
+          "target": "dmg"
+        }
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
+    "productName": "Subriginal",
+    "win": {
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ]
+    }
+  },
+  "description": "Subriginal desktop (Electron wrapper around the Web core)",
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "main": "main.js",
+  "name": "subriginal-desktop",
+  "private": true,
+  "scripts": {
+    "dist": "node scripts/prepare.mjs && electron-builder --publish never",
+    "prepare-web": "node scripts/prepare.mjs",
+    "start": "node scripts/prepare.mjs && electron ."
+  },
+  "version": "3.5.0",
+  "author": "kassy-exe",
+  "desktopName": "com.kassy.subriginal"
+}

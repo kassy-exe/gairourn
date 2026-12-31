@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/browser": "8.0.6",
+    "@capacitor/core": "8.7.2"
+  },
+  "description": "Subriginal Android (Capacitor wrapper around the Web core)",
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  },
+  "name": "subriginal-android",
+  "private": true,
+  "scripts": {
+    "prepare-web": "node scripts/prepare.mjs",
+    "sync": "node scripts/prepare.mjs && npx cap sync android && node scripts/patch-android.mjs"
+  },
+  "version": "3.5.0"
+}

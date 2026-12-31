@@ -1,0 +1,623 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Subriginal</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0918"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Subriginal">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,-apple-system,"Hiragino Sans",sans-serif;letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit}
+:root{--bg:#121212;--card:#181818;--card2:#232323;--mut:#b3b3b3;--grn:#7a5cff;--grn2:#9a86ff}
+#app{display:grid;grid-template-columns:300px 1fr;grid-template-rows:1fr 92px;gap:8px;height:100dvh;padding:8px}
+.panel{background:var(--bg);border-radius:10px;overflow:hidden}
+#side{display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;padding:18px 20px 8px;font-weight:800;font-size:20px}
+.logo img{width:36px;height:36px;border-radius:9px;display:block}
+.nav{padding:8px 12px}.nav button{display:flex;gap:16px;align-items:center;width:100%;padding:10px 12px;border-radius:6px;color:var(--mut);font-weight:700;text-align:left}
+.nav button.on,.nav button:hover{color:#fff}
+.lib{flex:1;overflow:auto;padding:10px 8px;border-top:1px solid #ffffff14;margin-top:6px}
+.lib h3{color:var(--mut);font-size:14px;margin:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.lib h3 button{color:var(--mut);font-size:22px;line-height:1}.lib h3 button:hover{color:#fff}
+.plist button{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:6px;text-align:left}
+.plist button:hover{background:#ffffff12}.thumb{width:48px;height:48px;border-radius:5px;background:linear-gradient(135deg,#3a3a3a,#1d1d1d);display:grid;place-items:center;font-size:20px;flex:none;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}.small{color:var(--mut);font-size:12px}
+#main{overflow:auto;position:relative;background:linear-gradient(180deg,#2a2a2a,#121212 300px)}
+.topbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:14px 22px;background:#121212cc;backdrop-filter:blur(12px)}
+.search{flex:1;min-width:0;max-width:420px;background:#242424;border:1px solid #ffffff22;border-radius:999px;padding:11px 18px;color:#fff;outline:none}
+.search:focus{border-color:#fff}
+.pill{background:#fff;color:#000;font-weight:700;border-radius:999px;padding:10px 18px}.pill:hover{transform:scale(1.04)}
+.pill.grn{background:var(--grn)}.pill.ghost{background:#00000088;color:#fff;border:1px solid #ffffff33}
+.hero{padding:10px 26px 4px}.hero h1{font-size:34px;margin:8px 0 4px;letter-spacing:-.03em}
+.chips{display:flex;gap:8px;padding:12px 26px;flex-wrap:wrap}.chip{background:#ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}.chip.on{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;padding:14px 26px 30px}
+.card{background:var(--card);border-radius:10px;padding:14px;cursor:pointer;transition:.15s;position:relative}
+.card:hover{background:var(--card2)}.card .art{aspect-ratio:1;border-radius:7px;background:linear-gradient(135deg,#444,#191919);display:grid;place-items:center;font-size:44px;overflow:hidden;margin-bottom:12px;box-shadow:0 8px 24px #0009}
+.card .art img{width:100%;height:100%;object-fit:cover}.card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab{position:absolute;right:22px;bottom:74px;width:48px;height:48px;border-radius:50%;background:var(--grn);color:#000;font-size:19px;opacity:0;transform:translateY(8px);transition:.15s;box-shadow:0 8px 16px #000a}
+.card:hover .fab{opacity:1;transform:none}
+table{width:calc(100% - 52px);margin:6px 26px 30px;border-collapse:collapse;font-size:14px}
+th{color:var(--mut);text-align:left;font-weight:500;border-bottom:1px solid #ffffff1a;padding:8px}
+td{padding:8px;color:var(--mut)}tr.row{cursor:pointer}tr.row:hover td{background:#ffffff0d}tr.playing td{color:var(--grn)}
+td.t{color:#fff}td.t b{display:block}.rowart{display:flex;gap:12px;align-items:center}.rowart .thumb{width:42px;height:42px}
+.iconbtn{color:var(--mut);font-size:17px;padding:6px}.iconbtn:hover{color:#fff}.iconbtn.on{color:var(--grn)}
+#bar{grid-column:1/-1;background:#000;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;padding:8px 16px;gap:16px}
+.now{display:flex;gap:14px;align-items:center;min-width:0}.now .thumb{width:58px;height:58px}
+.controls{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cbtns{display:flex;gap:18px;align-items:center}.cbtns button{color:var(--mut);font-size:17px}.cbtns button:hover{color:#fff}.cbtns button.on{color:var(--grn)}
+#playBtn{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;font-size:16px;display:grid;place-items:center}
+#playBtn:hover{transform:scale(1.06)}
+.seek{display:flex;gap:10px;align-items:center;width:100%;max-width:620px;color:var(--mut);font-size:11px}
+input[type=range]{-webkit-appearance:none;height:4px;border-radius:2px;background:#4d4d4d;flex:1;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0}
+input[type=range]:hover::-webkit-slider-thumb{opacity:1}
+.vol{display:flex;gap:8px;align-items:center;justify-content:flex-end;color:var(--mut)}.vol input{flex:none;width:100px}
+.view{display:none}.view.on{display:block}
+.toptabs{display:flex;gap:6px;background:#00000066;border-radius:999px;padding:4px}
+.toptabs button{padding:8px 14px;border-radius:999px;color:var(--mut);font-weight:700;font-size:14px;transition:.15s}
+.toptabs button:hover{color:#fff}.toptabs button.on{background:#fff;color:#000}
+.nowwrap{max-width:560px;margin:0 auto;padding:26px 26px 50px;text-align:center}
+.nowcover{aspect-ratio:1;width:min(420px,86vw);margin:0 auto 26px;border-radius:14px;background:linear-gradient(135deg,#444,#191919);display:grid;place-items:center;font-size:110px;overflow:hidden;box-shadow:0 24px 60px #000c}
+.nowcover img{width:100%;height:100%;object-fit:cover}
+.nowtitle{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;word-break:break-word}
+.nowartist{color:var(--mut);font-size:16px;margin-bottom:22px}
+.homeseek{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:12px;margin-bottom:14px}
+.homectl{display:flex;gap:26px;align-items:center;justify-content:center;margin-bottom:26px}
+.homectl button{color:var(--mut);font-size:22px}.homectl button:hover{color:#fff}.homectl button.on{color:var(--grn)}
+#homePlay{width:64px;height:64px;border-radius:50%;background:#fff;color:#000;font-size:26px;display:grid;place-items:center}
+#homePlay:hover{transform:scale(1.06)}
+.nextbox{background:var(--card);border-radius:12px;padding:16px 20px;text-align:left;display:flex;gap:14px;align-items:center}
+.eqwrap{display:flex;gap:6px;justify-content:space-between;padding:18px 6px 6px;background:var(--card);border-radius:12px}
+.eqband{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.eqband input[type=range]{-webkit-appearance:slider-vertical;appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:28px;height:150px;flex:none;accent-color:var(--grn);background:transparent}
+.eqband .f{font-size:11px;color:var(--mut);font-weight:600}
+.eqband .g{font-size:11px;color:#fff;font-variant-numeric:tabular-nums}
+.eqpresets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+@media(max-width:820px){.toptabs{display:none}.nowwrap{padding:18px 16px 40px}.nowtitle{font-size:22px}}
+.setwrap{max-width:760px;margin:0 auto;padding:20px 26px 60px}.setwrap h1{font-size:30px}
+.setsec{margin:34px 0}.setsec h2{font-size:19px;margin:0 0 6px}
+.setrow{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff10}
+.setrow .d{color:var(--mut);font-size:13px;margin-top:3px;max-width:520px;line-height:1.55}
+select{background:#2a2a2a;color:#fff;border:1px solid #ffffff22;border-radius:6px;padding:9px 12px}
+.txt{background:#2a2a2a;color:#fff;border:1px solid #ffffff22;border-radius:6px;padding:10px 12px;width:min(420px,60vw)}
+.tgl{width:48px;height:26px;border-radius:999px;background:#535353;position:relative;flex:none;transition:.15s}
+.tgl:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.tgl.on{background:var(--grn)}.tgl.on:after{left:25px}
+.dis{opacity:.42;pointer-events:none}
+.banner{margin:12px 26px;padding:14px 18px;border-radius:10px;background:#7a5cff22;border:1px solid #7a5cff66;display:none;align-items:center;gap:14px;justify-content:space-between}
+.drop{margin:14px 26px;border:2px dashed #ffffff33;border-radius:12px;padding:26px;text-align:center;color:var(--mut)}
+.drop.over{border-color:var(--grn);color:#fff;background:#7a5cff14}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#6d5cff;color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+#tabs{display:none}
+code{background:#ffffff1a;padding:1px 6px;border-radius:4px;font-size:12px;word-break:break-all}
+a{color:var(--grn2)}
+@media(max-width:820px){
+ #app{grid-template-columns:1fr;grid-template-rows:1fr auto 58px;padding:0;gap:0}
+ #side{display:none}#main{border-radius:0}
+ #bar{grid-template-columns:1fr auto;padding:6px 12px;background:#1f1f1f;margin:0 8px;border-radius:8px}
+ .controls .cbtns button:not(#playBtn),.seek,.vol{display:none}
+ .now .thumb{width:44px;height:44px}
+ #tabs{display:flex;justify-content:space-around;background:linear-gradient(180deg,#0000,#000 30%);padding:14px 0 calc(10px + env(safe-area-inset-bottom))}
+ #tabs button{color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;gap:3px;align-items:center}
+ #tabs button.on{color:#fff}#tabs span{font-size:21px}
+ .topbar{padding:10px 12px}.search{min-width:0}.pill{white-space:nowrap;padding:9px 13px;font-size:13px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));padding:12px 16px}
+ table{width:calc(100% - 24px);margin:6px 12px}.hero,.chips{padding-left:16px;padding-right:16px}
+ .hideM{display:none}
+}
+
+.ic{width:22px;height:22px;flex:none;display:block}
+.nav .ic{width:23px;height:23px}
+.toptabs button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none}.toptabs .ic{width:17px;height:17px}
+.pill{display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;flex:none}.pill .ic{width:16px;height:16px}
+.lib h3 button{display:grid;place-items:center;padding:4px}.lib h3 .ic{width:19px;height:19px}
+.thumb{color:#b3b3b3}.thumb .ic{width:22px;height:22px}
+.plist .thumb .ic{color:#fff}
+.card .art{color:#8a8a8a}.card .art .ic{width:52px;height:52px;stroke-width:1.1}
+.fab{display:grid;place-items:center}.fab .ic{width:20px;height:20px;margin-left:2px}
+.iconbtn{display:inline-grid;place-items:center}.iconbtn .ic{width:18px;height:18px}
+.cbtns button{display:grid;place-items:center;padding:4px}.cbtns .ic{width:20px;height:20px}
+#playBtn .ic{width:17px;height:17px;margin-left:2px}#playBtn.playing .ic{margin-left:0}
+.homectl button{display:grid;place-items:center;padding:6px}.homectl .ic{width:24px;height:24px}
+#homePlay .ic{width:27px;height:27px;margin-left:3px}#homePlay.playing .ic{margin-left:0}
+.nowcover{color:#8a8a8a}.nowcover .ic{width:96px;height:96px;stroke-width:.85}
+.vol .ic{width:19px;height:19px}
+#tabs .ic{width:24px;height:24px}
+.drop .ic{width:40px;height:40px;margin:0 auto 12px;color:#b3b3b3}
+.setsec h2{display:flex;align-items:center;gap:9px}.setsec h2 .ic{width:20px;height:20px;color:var(--grn)}
+td .ic.playingic{width:14px;height:14px;display:inline-block;vertical-align:-2px}
+
+/* no horizontal scroll / no zoom */
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{position:relative;touch-action:pan-y}
+#app{max-width:100vw;overflow:hidden}
+#main,.lib{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr))}
+@media(max-width:820px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}}
+.card,.nowwrap,.setwrap,.nextbox,.eqwrap{min-width:0;max-width:100%}
+.toptabs{max-width:100%;overflow:hidden;flex-wrap:nowrap}
+.topbar{max-width:100%;overflow:hidden}
+table{table-layout:fixed}
+td,th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+col.c-num{width:44px}col.c-act{width:84px}col.c-time{width:56px}col.c-album{width:26%}col.c-fmt{width:72px}
+td.num,th.num{text-align:center}
+td.act{padding-left:0;padding-right:0}
+td.time,th.time{text-align:right;font-variant-numeric:tabular-nums}
+.rowart{min-width:0}.rowart .thumb{flex:none}
+.rowmeta{min-width:0;flex:1}
+.rowmeta b,.rowmeta .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){
+ col.c-num,col.c-album,col.c-fmt{width:0}
+ th.num,td.num,th.hideM,td.hideM{display:table-cell;width:0;max-width:0;padding:0;font-size:0;overflow:hidden}
+ col.c-act{width:19%}col.c-time{width:13%}col.c-title{width:68%}
+ table{width:calc(100% - 16px);margin:6px 8px 30px}
+ td,th{padding:8px 4px}
+ .rowart{gap:10px}.rowart .thumb{width:44px;height:44px}
+ .iconbtn{padding:5px}
+}
+input,select,textarea{font-size:16px}
+input[type=range]{touch-action:pan-x}
+.eqband input[type=range]{touch-action:pan-y}
+button,a{touch-action:manipulation}
+/* lyrics */
+.lyrbox{background:linear-gradient(180deg,#7a5cff26,#181818 55%);border-radius:14px;padding:18px 20px 12px;text-align:left;margin-top:18px}
+.lyrhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.lyrhead b{font-size:17px}
+.lyrbtns{display:flex;gap:6px;flex:none}
+.lyrbtns button{color:var(--mut);font-size:12px;font-weight:700;border:1px solid #ffffff2a;border-radius:999px;padding:6px 11px}
+.lyrbtns button:hover{color:#fff;border-color:#fff}
+.lyrsrc{color:var(--mut);font-size:11px;margin-bottom:8px}
+.lyrlines{position:relative;height:min(44vh,400px);overflow:hidden;touch-action:pan-y;padding:0 2px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
+.lyrlines.plainbox{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:6px 2px 14px}
+.lyrtrack{position:relative;transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.lyrline{font-size:21px;font-weight:700;line-height:1.45;color:#ffffff40;padding:7px 4px;border-radius:8px;transition:color .3s,transform .3s,opacity .3s;transform-origin:left center;word-break:break-word}
+.lyrline.sync{cursor:pointer}
+.lyrline.sync:hover{color:#ffffffb3}
+.lyrline.near{color:#ffffff8c}
+.lyrline.on{color:#fff;transform:scale(1.04)}
+.lyrline.plain{font-size:16px;font-weight:600;color:#ffffffcc}
+.lyrmsg{color:var(--mut);font-size:15px;font-weight:600;padding:22px 4px;line-height:1.6}
+.lyrform{display:none;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.lyrform.open{display:flex}
+.lyrform input{flex:1;min-width:120px;background:#242424;border:1px solid #ffffff2a;border-radius:8px;padding:9px 12px;color:#fff;outline:none}
+.lyrform input:focus{border-color:#fff}
+@media(max-width:820px){.lyrline{font-size:19px}.lyrlines{height:min(40vh,340px)}.lyrlines.plainbox{height:auto}}
+
+/* ===== PC特化レイアウト (3カラム) ===== */
+#app{grid-template-columns:280px minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr) 96px;
+ grid-template-areas:"side main right" "bar bar bar";gap:8px}
+#side{grid-area:side}#main{grid-area:main}#right{grid-area:right}#bar{grid-area:bar}
+body.noRight #app{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"side main" "bar bar"}
+body.noRight #right{display:none}
+@media(max-width:1500px){#app{grid-template-columns:244px minmax(0,1fr) 324px}
+ body.noRight #app{grid-template-columns:244px minmax(0,1fr)}}
+@media(max-width:1180px){#app{grid-template-columns:232px minmax(0,1fr);grid-template-areas:"side main" "bar bar"}
+ #right{display:none}}
+/* 情報密度 */
+.nav button{padding:8px 12px}
+.plist button{padding:6px 8px}.plist .thumb{width:40px;height:40px}
+.topbar{padding:12px 20px}.search{max-width:520px;padding:10px 18px}
+.hero h1{font-size:30px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(152px,100%),1fr));gap:12px}
+.card{padding:12px}
+table{font-size:13.5px}td,th{padding:6px 8px}
+.rowart .thumb{width:36px;height:36px}
+.nowwrap{max-width:880px;padding-top:20px}
+.nowcover{width:min(340px,86vw);margin-bottom:20px}
+.setwrap{max-width:880px}
+input,select,textarea{font-size:14px}
+body{touch-action:auto}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#ffffff2e;border-radius:5px;border:2px solid #121212}
+::-webkit-scrollbar-thumb:hover{background:#ffffff4d}
+::-webkit-scrollbar-track{background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--grn);outline-offset:1px}
+kbd{background:#ffffff1a;border:1px solid #ffffff2e;border-bottom-width:2px;border-radius:5px;
+ padding:1px 7px;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+/* 右パネル */
+#right{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--bg)}
+.rsec{padding:16px 18px 6px}
+.rsec h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+.rsec h3 .small{font-weight:500}
+#rightArt{width:min(238px,100%);margin-left:auto;margin-right:auto;aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#444,#191919);
+ display:grid;place-items:center;color:#8a8a8a;overflow:hidden;margin-bottom:14px;box-shadow:0 12px 32px #000a}
+#rightArt img{width:100%;height:100%;object-fit:cover}
+#rightArt .ic{width:72px;height:72px;stroke-width:.9}
+#rightTitle{font-size:19px;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+#rightArtist{color:var(--mut);margin:3px 0 10px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.rmeta span{background:#ffffff14;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;color:var(--mut)}
+#lyrRightSlot .lyrbox{margin-top:4px}
+#lyrRightSlot .lyrhead b{flex:none}
+#lyrRightSlot .lyrbtns button{padding:5px 9px;font-size:11.5px}
+#lyrRightSlot .lyrlines{height:min(38vh,340px)}
+#lyrRightSlot .lyrline{font-size:18px}
+.qitem{display:flex;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:7px;text-align:left;position:relative}
+.qitem:hover{background:#ffffff12}
+.qitem .thumb{width:38px;height:38px}
+.qitem .qmeta{min-width:0;flex:1}
+.qitem .qmeta b,.qitem .qmeta .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem.cur{background:#7a5cff1a}.qitem.cur .qmeta b{color:var(--grn)}
+.qitem .qnum{color:var(--mut);font-size:12px;width:20px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.qitem .qdel{color:var(--mut);padding:5px;border-radius:50%;opacity:0;flex:none;display:grid;place-items:center}
+.qitem:hover .qdel{opacity:1}.qitem .qdel:hover{color:#fff;background:#ffffff22}
+.qitem .qdel .ic{width:14px;height:14px;transform:rotate(45deg)}
+.qempty{color:var(--mut);font-size:13px;line-height:1.6;padding:4px 2px 14px}
+/* 行アクションはホバーで */
+@media(min-width:821px){
+ .toptabs{display:none}
+ .topbar>span{display:none}
+ col.c-act{width:118px}
+ td.act .iconbtn{opacity:0;transition:opacity .12s}
+ tr.row:hover td.act .iconbtn,tr.row:focus-within td.act .iconbtn,td.act .iconbtn.on{opacity:1}
+ .card .fab{bottom:66px}
+}
+/* 右クリックメニュー */
+#ctxMenu{position:fixed;z-index:90;min-width:230px;background:#282828;border:1px solid #ffffff1f;
+ border-radius:9px;padding:5px;box-shadow:0 14px 40px #000c;display:none}
+#ctxMenu.open{display:block}
+#ctxMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:6px;
+ text-align:left;font-size:13.5px;color:#e8e8e8}
+#ctxMenu button:hover:not(:disabled){background:#ffffff1a}
+#ctxMenu button:disabled{opacity:.4;cursor:default}
+#ctxMenu button.danger{color:#f28b82}
+#ctxMenu .sep{height:1px;background:#ffffff1a;margin:5px 8px}
+#ctxMenu .ctxhead{padding:8px 12px 6px;color:var(--mut);font-size:11.5px;font-weight:700;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+/* ショートカット一覧 */
+#scOverlay{position:fixed;inset:0;z-index:95;background:#000a;backdrop-filter:blur(4px);
+ display:none;place-items:center;padding:24px}
+#scOverlay.open{display:grid}
+.scbox{background:#1c1c1c;border:1px solid #ffffff22;border-radius:14px;max-width:640px;width:100%;
+ max-height:86vh;overflow:auto;padding:26px 30px}
+.scbox h2{margin:0 0 4px;font-size:21px}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;margin-top:16px}
+.scrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:7px 0;
+ border-bottom:1px solid #ffffff0d;font-size:13.5px;color:#e8e8e8}
+.scrow .keys{flex:none;display:flex;gap:4px;align-items:center;color:var(--mut)}
+@media(max-width:640px){.scgrid{grid-template-columns:1fr}}
+/* 全画面ドロップ */
+#dropOverlay{position:fixed;inset:14px;z-index:80;border:2px dashed var(--grn);border-radius:18px;
+ background:#171233d9;display:none;place-items:center;pointer-events:none;text-align:center}
+#dropOverlay.open{display:grid}
+#dropOverlay .big{font-size:26px;font-weight:800;margin-bottom:8px}
+#dropOverlay .ic{width:54px;height:54px;margin:0 auto 16px;color:var(--grn)}
+/* モバイルは壊れない程度に維持 */
+@media(max-width:820px){
+ #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto 58px;
+  grid-template-areas:"main" "bar" "tabs";padding:0;gap:0}
+ #right{display:none}#tabs{grid-area:tabs}
+ #scBtn{display:none}.topbar>span{display:none}
+ .nowcover{width:min(420px,86vw)}
+}
+
+/* ===== Subriginal Web: Lossless Purple + Liquid Glass風 ===== */
+:root{--bg:#141126cc;--card:#ffffff12;--card2:#ffffff1f;--mut:#b9b4d6;--grn:#7a5cff;--grn2:#9a86ff;--acc:#7a5cff;--acc2:#a78bff}
+body{background:radial-gradient(900px 600px at 15% -10%,#4c2fb866,transparent 60%),radial-gradient(800px 560px at 95% 110%,#1d3fae55,transparent 60%),#07060f}
+.panel{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff1f;border-radius:20px;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff26,0 18px 50px #0009}
+#main{background:linear-gradient(180deg,#7a5cff2e,#141126b3 340px)}
+.topbar{background:#14112699;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid #ffffff14}
+.nav button{border-radius:12px;transition:.18s}.nav button:hover{background:#ffffff12}
+.nav button.on{background:linear-gradient(135deg,#7a5cff,#5b8cff);color:#fff;box-shadow:0 8px 24px #7a5cff55}
+.toptabs{background:#ffffff14;border:1px solid #ffffff1f;backdrop-filter:blur(16px)}
+.toptabs button.on{background:linear-gradient(135deg,#7a5cff,#5b8cff);color:#fff}
+#tabs{background:#141126d9;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-top:1px solid #ffffff1a}
+#tabs button.on{color:var(--acc2)}
+.card{background:#ffffff10;border:1px solid #ffffff17;border-radius:16px;backdrop-filter:blur(14px);transition:transform .18s,background .18s}
+.card:hover{background:#ffffff1c;transform:translateY(-3px)}
+.card .art{border-radius:12px}
+.chip{background:#ffffff14;border:1px solid #ffffff1a}.chip.on{background:linear-gradient(135deg,#7a5cff,#5b8cff);color:#fff;border-color:transparent}
+.pill{background:linear-gradient(135deg,#8a6cff,#5b8cff);color:#fff;box-shadow:0 8px 24px #7a5cff44;transition:transform .15s}
+.pill.ghost{background:#ffffff12;border:1px solid #ffffff26;box-shadow:none;backdrop-filter:blur(12px)}
+.search{background:#ffffff10;border:1px solid #ffffff24;backdrop-filter:blur(12px)}
+.search:focus{border-color:var(--acc2)}
+.bigsearch{max-width:640px;width:100%;padding:15px 22px;font-size:16px}
+#bar{background:#141126b3;border:1px solid #ffffff1a;border-radius:18px;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+#playBtn,#homePlay{background:linear-gradient(135deg,#8a6cff,#5b8cff);color:#fff;box-shadow:0 10px 30px #7a5cff66}
+.cbtns button.on,.homectl button.on,.iconbtn.on{color:var(--acc2)}
+tr.playing td{color:var(--acc2)}.qitem.cur{background:#7a5cff26}.qitem.cur .qmeta b{color:var(--acc2)}
+.nowcover{border-radius:22px;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff1f}
+.lyrbox{background:linear-gradient(180deg,#7a5cff33,#ffffff0d 55%);border:1px solid #ffffff17;backdrop-filter:blur(14px)}
+.banner{background:#7a5cff26;border-color:#7a5cff66}
+.tgl.on{background:linear-gradient(135deg,#7a5cff,#5b8cff)}
+.eqband input[type=range]{accent-color:var(--acc)}
+.todaywrap{padding:22px 26px 6px;max-width:1100px;margin:0 auto}
+.todayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.todayhead h1{font-size:32px;margin:0;letter-spacing:-.03em}
+.todayacts{display:flex;gap:8px}.todayacts .pill .ic{width:16px;height:16px}
+.sech{font-size:19px;margin:24px 0 12px;letter-spacing:-.02em}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.stat{background:#ffffff10;border:1px solid #ffffff17;border-radius:16px;padding:14px 16px;backdrop-filter:blur(14px)}
+.stat b{font-size:24px;display:block;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:12px}
+.hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,100%),1fr));gap:12px}
+.emptybox{color:var(--mut);background:#ffffff0a;border:1px dashed #ffffff26;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.6;grid-column:1/-1}
+.reclist{display:flex;flex-direction:column;gap:4px}
+.recrow{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:12px;text-align:left}
+.recrow:hover{background:#ffffff10}.recrow .thumb{width:44px;height:44px;border-radius:9px}
+.recrow .rm{min-width:0;flex:1}.recrow .rm b,.recrow .rm .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipacards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ipacard{background:#ffffff08;border:1px solid #ffffff14;border-radius:16px;padding:16px}
+.ipacard b{display:block;margin-bottom:6px}
+#surfaceSleep{position:fixed;inset:0;background:#000;z-index:200;display:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#surfaceSleep.on{display:block}
+#sleepHint{position:absolute;left:0;right:0;bottom:8vh;text-align:center;color:#ffffff14;font-size:13px;letter-spacing:.2em}
+@media(max-width:820px){.todaywrap{padding:16px 16px 2px}.todayhead h1{font-size:26px}#bar{margin:0 8px}}
+@media(prefers-reduced-motion:reduce){.card,.pill,.nav button{transition:none}.card:hover{transform:none}}
+</style></head><body>
+<div id="app">
+ <aside id="side" class="panel">
+  <div class="logo"><img src="icon-192.png" alt="">Subriginal</div>
+  <nav class="nav">
+   <button data-view="home" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 3l8 7.5"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>今日</button>
+   <button data-view="library"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>ライブラリ</button>
+   <button data-view="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>検索</button>
+   <button data-view="records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>記録</button>
+   <button data-view="upload"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>アップロード</button>
+   <button data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.9v3M12 18.1v3M2.9 12h3M18.1 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-width="2.5"/><circle cx="12" cy="12" r="6.4"/></svg>設定</button>
+  </nav>
+  <div class="lib"><h3>マイライブラリ <button id="newPl" title="プレイリストを作成"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3>
+   <div class="plist" id="plist"></div>
+   <div class="small" style="padding:12px" id="syncInfo">未ログイン</div>
+   <div class="small" style="padding:0 12px 14px;line-height:2"><kbd>Space</kbd> 再生/停止　<kbd>/</kbd> 検索　<kbd>?</kbd> ショートカット</div>
+  </div>
+ </aside>
+
+ <main id="main" class="panel">
+  <div class="topbar">
+   <nav class="toptabs">
+    <button data-view="home" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 3l8 7.5"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>今日</button>
+    <button data-view="library"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>ライブラリ</button>
+   <button data-view="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>検索</button>
+   <button data-view="records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>記録</button>
+    <button data-view="upload"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>アップロード</button>
+    <button data-view="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.9v3M12 18.1v3M2.9 12h3M18.1 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-width="2.5"/><circle cx="12" cy="12" r="6.4"/></svg>設定</button>
+   </nav>
+   <input class="search" id="search" placeholder="曲、アーティスト、アルバムを検索（ / ）" title="検索（/）">
+   <span style="flex:1"></span>
+   <button class="pill ghost" id="scBtn" title="キーボードショートカット（?）" style="padding:10px 14px;font-weight:800">?</button>
+   <button class="pill ghost" id="demoBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>デモ</button>
+   <button class="pill ghost" data-view="settings">設定</button>
+   <button class="pill" id="loginBtn">Googleでログイン</button>
+  </div>
+
+  <div class="banner" id="remoteBanner"><span id="remoteTxt"></span><button class="pill grn" id="takeover">ここで再生を引き継ぐ</button></div>
+
+  <section class="view on" id="view-home">
+   <div class="todaywrap">
+    <div class="todayhead"><div><h1 id="todayGreet">今日</h1><div class="small" id="todayDate"></div></div>
+     <div class="todayacts"><button class="pill ghost" id="todaySleep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>表面休止</button>
+     <button class="pill ghost" id="todayHaptic">触覚</button></div></div>
+    <div class="statrow" id="todayStats"></div>
+    <h2 class="sech">最近再生した曲</h2><div class="hrow" id="todayRecent"></div>
+    <h2 class="sech">おすすめ</h2><div class="small" style="margin:-4px 0 10px">お気に入り・再生回数・未再生曲からこの端末で計算。IPA版のおすすめとは別物。</div>
+    <div class="hrow" id="todayRec"></div>
+   </div>
+   <div class="nowwrap">
+    <div class="nowcover" id="homeArt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+    <h1 class="nowtitle" id="homeTitle">未再生</h1>
+    <div class="nowartist" id="homeArtist">ライブラリから曲を選んでね</div>
+    <div class="homeseek"><span id="homeCur">0:00</span><input type="range" id="homeSeek" min="0" max="1000" value="0"><span id="homeDur">0:00</span></div>
+    <div class="homectl">
+     <button id="homeShuffle" title="シャッフル"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3.5c2.5 0 3.6 1.6 5 3.7L16 15.2c.8 1.2 1.9 2.8 4 2.8"/><path d="m17.5 15.5 2.7 2.5-2.7 2.5"/><path d="M4 18h3.5c1.5 0 2.5-.6 3.4-1.7"/><path d="M13.1 7.7C14 6.6 15 6 16.5 6H20"/><path d="m17.5 3.5 2.7 2.5-2.7 2.5"/></svg></button>
+     <button id="homePrev" title="前へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14" stroke-width="2.4"/><path d="M19 5.8v12.4c0 .8-.9 1.3-1.6.9L8.6 12.9c-.6-.4-.6-1.4 0-1.8l8.8-6.2c.7-.4 1.6.1 1.6.9Z" fill="currentColor" stroke="none"/></svg></button>
+     <button id="homePlay" title="再生/停止"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9Z" fill="currentColor" stroke="none"/></svg></button>
+     <button id="homeNext" title="次へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14" stroke-width="2.4"/><path d="M5 5.8v12.4c0 .8.9 1.3 1.6.9l8.8-6.2c.6-.4.6-1.4 0-1.8L6.6 4.9C5.9 4.5 5 5 5 5.8Z" fill="currentColor" stroke="none"/></svg></button>
+     <button id="homeRepeat" title="リピート"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.5 3.5 3 3-3 3"/><path d="M19.5 6.5H8a4 4 0 0 0-4 4v1"/><path d="m7.5 20.5-3-3 3-3"/><path d="M4.5 17.5H16a4 4 0 0 0 4-4v-1"/></svg></button>
+     <button id="homeFav" title="お気に入り"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4.7 15.8 3.2 11.4C2 7.9 4.2 4.8 7.4 4.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.2 0 5.4 3.1 4.2 6.6C19.3 15.8 12 20.3 12 20.3Z"/></svg></button>
+    </div>
+    <div class="nextbox"><div class="thumb" id="nextArt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+     <div style="min-width:0"><div class="small">次に再生</div><b id="nextTitle" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</b>
+     <span class="small" id="nextArtist"></span></div></div>
+    <div id="lyrHomeSlot"><div class="lyrbox" id="lyrBox">
+     <div class="lyrhead"><b>歌詞</b>
+      <div class="lyrbtns"><button id="lyrResearch">再検索</button><button id="lyrEdit">曲名を修正して検索</button></div></div>
+     <div class="lyrsrc" id="lyrSrc"></div>
+     <div class="lyrform" id="lyrForm">
+      <input id="lyrTitleIn" placeholder="曲名"><input id="lyrArtistIn" placeholder="アーティスト">
+      <button class="pill grn" id="lyrSearchBtn">この内容で検索</button></div>
+     <div class="lyrlines" id="lyrLines"><div class="lyrmsg">曲を選ぶと歌詞を表示する</div></div>
+    </div></div>
+    <div class="hero" style="padding:26px 0 0;text-align:left"><h1 style="font-size:22px" id="greet">こんばんは</h1>
+     <div class="small">Google Driveの専用フォルダ「Subriginal」からロスレス再生。旧フォルダ「LosslessPlayer」も移行期間中は読み取る。再生状態は端末間で同期する。</div></div>
+    <div class="chips" id="fmtChips" style="padding:12px 0"></div>
+    <div class="grid" id="grid" style="padding:14px 0 30px;text-align:left"></div>
+   </div>
+  </section>
+
+  <section class="view" id="view-search">
+   <div class="hero"><h1>検索</h1><div class="small">ライブラリ内を曲名・アーティスト・アルバムで検索する。</div></div>
+   <div style="padding:14px 26px 4px"><input class="search bigsearch" id="search2" placeholder="曲、アーティスト、アルバムを検索"></div>
+   <div class="small" id="searchCount" style="padding:10px 26px 0"></div>
+   <div class="grid" id="searchGrid"></div>
+  </section>
+  <section class="view" id="view-records"><div class="setwrap" style="max-width:960px">
+   <h1>記録</h1>
+   <div class="small">再生履歴はこのブラウザに保存される。同期ファイル（.subriginal-sync.json）に履歴は含めていないので、履歴は端末間同期しない。お気に入り・プレイリスト・EQ・再生状態は従来どおり同期する。</div>
+   <div class="statrow" id="recStats" style="margin-top:18px"></div>
+   <h2 class="sech">よく聴く曲</h2><div id="recTop"></div>
+   <h2 class="sech">最近の再生</h2><div id="recRecent"></div>
+   <h2 class="sech">IPA版のみ</h2>
+   <div class="ipacards">
+    <div class="ipacard"><b>Wrapped</b><div class="small">Web版では未実装。IPA版で見て。</div></div>
+    <div class="ipacard"><b>Soundmark</b><div class="small">Web版では未実装。IPA版で見て。</div></div>
+    <div class="ipacard"><b>ミュージックの触覚（完全版）</b><div class="small">Web版は navigator.vibrate 対応環境のみの近似。125Hz以下だけをトレースする実装は設定にある。</div></div>
+   </div>
+  </div></section>
+  <section class="view" id="view-upload">
+   <div class="hero"><h1>アップロード</h1><div class="small">Drive専用フォルダ「Subriginal」へ送る。未ログイン時はローカル再生用に追加される。</div></div>
+   <div class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>音声ファイルをここにドロップしてDriveへアップロード<br><span class="small">FLAC / WAV / ALAC(m4a) / MP3 / AAC / OGG / Opus / 歌詞 .lrc　・　クリックでも選べる<br>フォルダごとドロップ可。画面のどこにドロップしてもアップロードされる</span>
+    <input type="file" id="fileInput" accept="audio/*,.flac,.wav,.m4a,.mp3,.aac,.ogg,.opus,.lrc" multiple hidden></div>
+  </section>
+
+  <section class="view" id="view-library">
+   <div class="hero"><h1 id="libTitle">ライブラリ</h1><div class="small" id="libSub"></div></div>
+   <div style="padding:8px 26px"><button class="pill grn" id="playAll"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9Z" fill="currentColor" stroke="none"/></svg>再生</button>
+   <button class="pill ghost" id="reload"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>Driveを再読み込み</button></div>
+   <table><colgroup><col class="c-num"><col class="c-title"><col class="c-album"><col class="c-fmt"><col class="c-act"><col class="c-time"></colgroup><thead><tr><th class="num">#</th><th>タイトル</th><th class="hideM">アルバム</th><th class="hideM">形式</th><th></th><th class="time">時間</th></tr></thead>
+   <tbody id="rows"></tbody></table>
+  </section>
+
+  <section class="view" id="view-settings"><div class="setwrap">
+   <h1>設定</h1>
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>アカウント</h2>
+    <div class="setrow"><div><b>Googleアカウント</b><div class="d" id="acctInfo">未ログイン。ログインするとDrive専用フォルダと同期が有効になる。</div></div>
+     <button class="pill" id="loginBtn2">ログイン</button></div>
+    <div class="setrow"><div><b>認証方式</b><div class="d" id="authInfo">共通認証レイヤー（auth/）経由。プラットフォームごとに実装が切り替わる。</div></div></div>
+    <div class="setrow"><div><b>OAuthクライアントID</b><div class="d">クライアントIDはコードに埋め込んでいない。Google側で発行したものをここに貼って保存する（この端末にだけ保存される）。</div></div>
+     <input class="txt" id="clientId" placeholder="xxxx.apps.googleusercontent.com"></div>
+    <div class="setrow" id="clientSecretRow" style="display:none"><div><b>OAuthクライアントシークレット（デスクトップのみ）</b><div class="d">Googleのデスクトップ型クライアントはPKCEでもトークン交換にシークレットを要求する。コードには埋め込んでいないので、発行されたものをここに貼って保存する（OSの安全な保存先に暗号化して置く）。</div></div>
+     <input class="txt" id="clientSecret" type="password" placeholder="GOCSPX-..." autocomplete="off"></div>
+    <div class="setrow"><div><b>この端末の名前</b><div class="d">他端末に「（端末名）で再生中」と表示される名前。</div></div>
+     <input class="txt" id="deviceName" style="width:200px"></div>
+    <div class="setrow"><div><b>OAuth設定手順（両方必要）</b><div class="d">
+     Google側の登録は「このサイトからのログインを許可する」ためのもの、サイト側への貼り付けは「サイトにクライアントIDを教える」ためのもの。片方だけではログインできないので、両方やる。<br>
+     <b>1. Google側</b><br>
+     1-1. <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a>でプロジェクト作成<br>
+     1-2. 「APIとサービス」→「ライブラリ」で <b>Google Drive API</b> を有効化<br>
+     1-3. 「APIとサービス」→「OAuth同意画面」を設定（外部、テストユーザーに自分のGmailを追加）<br>
+     1-4. 「APIとサービス」→「認証情報」→「OAuthクライアントID」を作成（種類は「ウェブアプリケーション」）<br>
+     1-5. そのクライアントの「承認済みのJavaScript生成元」に <code>https://subriginal-web.vercel.app</code> を追加して保存（「承認済みのリダイレクトURI」は空でよい）<br>
+     <b>2. サイト側</b><br>
+     2-1. 発行されたクライアントIDを上の欄に貼って保存（端末ごとに初回のみ。Web/Androidはシークレット不要、デスクトップはシークレット欄にも貼る）<br>
+     2-2. 保存したらログイン</div></div>
+     <button class="pill ghost" id="saveClient">保存</button></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9Z" fill="currentColor" stroke="none"/></svg>再生</h2>
+    <div class="setrow"><div><b>クロスフェード</b><div class="d">曲の切り替え時にフェードする秒数。</div></div>
+     <select id="setCross"><option value="0">オフ</option><option value="2">2秒</option><option value="4">4秒</option><option value="6">6秒</option><option value="10">10秒</option></select></div>
+    <div class="setrow"><div><b>ギャップレス再生</b><div class="d">次の曲を先読みして途切れなく再生する。</div></div><button class="tgl" id="setGapless"></button></div>
+    <div class="setrow"><div><b>再生方式</b><div class="d">自動: PCはストリーミング再生。失敗したら自動でBlob（取得後再生）に切り替わる。</div></div>
+     <select id="setPlayMode"><option value="auto">自動</option><option value="blob">Blob（取得後再生）</option><option value="sw">ストリーミング</option></select></div>
+    <div class="setrow"><div><b>自動再生</b><div class="d">キューが終わったら似た曲を続けて再生する（ライブラリから補充）。</div></div><button class="tgl" id="setAutoplay"></button></div>
+    <div class="setrow dis"><div><b>音量の正規化</b><div class="d">曲ごとの音量差をそろえる。ReplayGainタグ解析が必要なため未対応。</div></div><button class="tgl"></button></div>
+    <div class="setrow"><div><b>歌詞をDriveに保存</b><div class="d">LRCLIB等から取得した歌詞を、Drive専用フォルダに同名の .lrc として保存する。次回から即表示され、他端末でも使える。同名 .lrc を自分で置いても読み込む。</div></div><button class="tgl" id="setLyricsSave"></button></div>
+    <div class="setrow"><div><b>歌詞タイミング</b><div class="d">同期歌詞のハイライトを何行分ずらすか。プラスで早く進む（遅延対策に初期値は+1行）。設定は端末間で同期する。</div></div>
+     <select id="setLyricsOffset"><option value="-2">2行遅らせる</option><option value="-1">1行遅らせる</option><option value="0">ずらさない</option><option value="1">1行早める</option><option value="2">2行早める</option><option value="3">3行早める</option></select></div>
+    <div class="setrow"><div><b>端末間同期</b><div class="d">再生位置・キュー・プレイリスト・お気に入りをDrive経由で同期する。</div></div><button class="tgl" id="setSync"></button></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>音質</h2>
+    <div class="setrow"><div><b>ストリーミング音質</b><div class="d">Drive上の原ファイルをそのまま再生するので、常にロスレス原音。変換はしない。</div></div>
+     <select id="setQuality"><option>ロスレス（原ファイル）</option><option disabled>高音質（未対応）</option><option disabled>標準（未対応）</option></select></div>
+    <div class="setrow dis"><div><b>ダウンロード音質</b><div class="d">オフライン保存は未対応。</div></div><select><option>ロスレス</option></select></div>
+    <div class="setrow"><div><b>ブラウザの対応形式</b><div class="d" id="codecInfo"></div></div></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M7 14v6M12 4v2M12 10v10M17 4v10M17 18v2"/><circle cx="7" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="17" cy="16" r="2"/></svg>イコライザー</h2>
+    <div class="setrow"><div><b>イコライザー</b><div class="d">10バンドEQ。設定は端末間で同期する。全バンド0（フラット）かオフの間はEQ回路を完全に切り離して素の再生経路に戻す（要素ごと差し替えるので、EQを一度使った後でも戻る）。EQを効かせている間はiOSでバックグラウンド再生が止まることがある。</div></div><button class="tgl" id="eqOn"></button></div>
+    <div class="eqpresets" id="eqPresets"></div>
+    <div class="eqwrap" id="eqWrap"></div>
+    <div class="setrow"><div><b>プリセットを保存</b><div class="d">今のカーブをカスタムとして保存する。</div></div>
+     <button class="pill ghost" id="eqSave">カスタムに保存</button></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>表面休止・触覚</h2>
+    <div class="setrow"><div><b>表面休止モード</b><div class="d">真っ黒画面にして再生を続ける。復帰は1秒長押し（Escでも戻る）。</div></div>
+     <button class="pill ghost" id="sleepBtn2">開始</button></div>
+    <div class="setrow"><div><b>ミュージックの触覚</b><div class="d" id="hapticInfo">WebAudioで125Hz以下の低音だけを解析し、その周波数に応じた振動パターンに変換する。125Hz超は振動しない。navigator.vibrate 非対応環境（iOS Safari等）では無効。振動モーターの有無まではブラウザから分からない。</div></div>
+     <button class="tgl" id="hapticOn"></button></div>
+    <div class="setrow"><div><b>低音波形トレース</b><div class="d" id="hapticState">触覚オフ</div></div>
+     <canvas id="hapticCanvas" width="260" height="56" style="width:260px;height:56px;background:#ffffff0d;border-radius:10px"></canvas></div>
+    <div class="setrow"><div><b>バージョン</b><div class="d">Subriginal Web 1.0（段階1: Webコア）。Driveフォルダは「Subriginal」、同期ファイルは .subriginal-sync.json が正。旧「LosslessPlayer」フォルダと .lossless-sync.json は移行期間中、読み取りのみフォールバックする。</div></div></div>
+   </div>
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.2-5.5 9-5.5S21 12 21 12s-3.2 5.5-9 5.5S3 12 3 12Z"/><circle cx="12" cy="12" r="3"/></svg>表示</h2>
+    <div class="setrow"><div><b>言語</b></div><select id="setLang"><option>日本語</option><option disabled>English（未対応）</option></select></div>
+    <div class="setrow"><div><b>テーマ</b><div class="d">黒ベース固定。</div></div><select><option>ダーク</option></select></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M17.5 11h.01M7 14.5h10"/></svg>キーボードショートカット</h2>
+    <div class="setrow"><div><b>ショートカット一覧</b><div class="d"><kbd>Space</kbd> 再生/停止、<kbd>←</kbd><kbd>→</kbd> 10秒シーク、<kbd>↑</kbd><kbd>↓</kbd> 音量、<kbd>N</kbd>/<kbd>P</kbd> 次/前、<kbd>L</kbd> お気に入り、<kbd>/</kbd> 検索、<kbd>?</kbd> 一覧表示。</div></div>
+     <button class="pill ghost" id="scBtn2">一覧を開く</button></div>
+    <div class="setrow"><div><b>右パネル</b><div class="d">再生中・歌詞・キューのパネル。<kbd>Q</kbd> でも開閉できる。</div></div><button class="tgl" id="setRightPanel"></button></div>
+   </div>
+
+   <div class="setsec"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>通知・プライバシー</h2>
+    <div class="setrow dis"><div><b>プッシュ通知</b><div class="d">未対応。</div></div><button class="tgl"></button></div>
+    <div class="setrow"><div><b>データの保存先</b><div class="d">曲はDrive専用フォルダ「Subriginal」（旧「LosslessPlayer」は読み取りのみ）、同期状態は <code>.subriginal-sync.json</code>（旧 <code>.lossless-sync.json</code> は読み取りのみ）。このアプリのサーバーには何も送らない。</div></div></div>
+    <div class="setrow"><div><b>バックグラウンド再生</b><div class="d">Web版はPC向け。タブを裏に回しても再生は続くが、タブを完全に閉じると音は止まる。モバイルはネイティブ版を使って。</div></div></div>
+    <div class="setrow"><div><b>ログイン保持</b><div class="d">アクセストークンはこの端末のブラウザ内（localStorage）にだけ期限付きで保存し、外部へは送らない。期限切れ時は自動で再取得を試み、失敗したときだけ手動ログインになる。ログアウトで破棄される。</div></div></div>
+    <div class="setrow"><div><b>曲キャッシュ</b><div class="d" id="cacheInfo">一度再生した曲は端末に保存され、次回は即再生される（上限500MB、古い順に自動削除）。</div></div><button class="pill ghost" id="cacheClear">キャッシュ削除</button></div>
+    <div class="setrow"><div><b>診断</b><div class="d" id="diagInfo">読み込みの状態がここに出る。</div>
+     <div class="d" style="margin-top:6px">バックグラウンドで止まったら、開き直して下のログの最後の方を見て。「画面非表示」の直後に「一時停止」があればiOSに止められている。ログは端末内にだけ保存される。</div>
+     <pre id="diagLog" style="white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.5;color:#b3b3b3;background:#000;border:1px solid #ffffff1f;border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:8px 0 0"></pre></div>
+     <button class="pill ghost" id="diagClear">ログ消去</button></div>
+    <div class="setrow"><div><b>ログアウト</b><div class="d">アクセストークンを破棄する。</div></div><button class="pill ghost" id="logout">ログアウト</button></div>
+   </div>
+  </div></section>
+ </main>
+
+ <aside id="right" class="panel">
+  <div class="rsec">
+   <h3>再生中</h3>
+   <div id="rightArt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+   <div id="rightTitle">未再生</div>
+   <div id="rightArtist">ライブラリから曲を選んでね</div>
+   <div class="rmeta" id="rightMeta"></div>
+  </div>
+  <div class="rsec" id="lyrRightSlot"></div>
+  <div class="rsec">
+   <h3>キュー <button class="small" id="queueClear" style="color:var(--mut);font-weight:600">この先をクリア</button></h3>
+   <div id="queueList"></div>
+  </div>
+ </aside>
+
+ <footer id="bar">
+  <div class="now"><div class="thumb" id="nowArt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+   <div style="min-width:0"><b id="nowTitle" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">未再生</b>
+   <span class="small" id="nowArtist">曲を選んでね</span></div>
+   <button class="iconbtn" id="favBtn" title="お気に入り"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4.7 15.8 3.2 11.4C2 7.9 4.2 4.8 7.4 4.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.2 0 5.4 3.1 4.2 6.6C19.3 15.8 12 20.3 12 20.3Z"/></svg></button></div>
+  <div class="controls">
+   <div class="cbtns">
+    <button id="shuffleBtn" title="シャッフル"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3.5c2.5 0 3.6 1.6 5 3.7L16 15.2c.8 1.2 1.9 2.8 4 2.8"/><path d="m17.5 15.5 2.7 2.5-2.7 2.5"/><path d="M4 18h3.5c1.5 0 2.5-.6 3.4-1.7"/><path d="M13.1 7.7C14 6.6 15 6 16.5 6H20"/><path d="m17.5 3.5 2.7 2.5-2.7 2.5"/></svg></button>
+    <button id="prevBtn" title="前へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14" stroke-width="2.4"/><path d="M19 5.8v12.4c0 .8-.9 1.3-1.6.9L8.6 12.9c-.6-.4-.6-1.4 0-1.8l8.8-6.2c.7-.4 1.6.1 1.6.9Z" fill="currentColor" stroke="none"/></svg></button>
+    <button id="playBtn" title="再生/停止"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9Z" fill="currentColor" stroke="none"/></svg></button>
+    <button id="nextBtn" title="次へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14" stroke-width="2.4"/><path d="M5 5.8v12.4c0 .8.9 1.3 1.6.9l8.8-6.2c.6-.4.6-1.4 0-1.8L6.6 4.9C5.9 4.5 5 5 5 5.8Z" fill="currentColor" stroke="none"/></svg></button>
+    <button id="repeatBtn" title="リピート"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.5 3.5 3 3-3 3"/><path d="M19.5 6.5H8a4 4 0 0 0-4 4v1"/><path d="m7.5 20.5-3-3 3-3"/><path d="M4.5 17.5H16a4 4 0 0 0 4-4v-1"/></svg></button>
+   </div>
+   <div class="seek"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+  </div>
+  <div class="vol"><button class="iconbtn" id="sleepBtn" title="表面休止モード（真っ黒＋1秒長押しで復帰）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></button><span id="qInfo" class="small"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg><input type="range" id="vol" min="0" max="100" value="80"></div>
+ </footer>
+
+ <nav id="tabs">
+  <button data-view="home" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 3l8 7.5"/><path d="M6 9.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>今日</button>
+  <button data-view="library"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>ライブラリ</button>
+   <button data-view="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>検索</button>
+   <button data-view="records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>記録</button>
+ </nav>
+</div>
+
+<div id="ctxMenu" role="menu"></div>
+<div id="scOverlay"><div class="scbox">
+ <h2>キーボードショートカット</h2>
+ <div class="small">入力欄にフォーカス中は効かない（<kbd>Esc</kbd>で抜ける）。閉じるのは <kbd>?</kbd> か <kbd>Esc</kbd>。</div>
+ <div class="scgrid">
+  <div class="scrow"><span>再生 / 停止</span><span class="keys"><kbd>Space</kbd></span></div>
+  <div class="scrow"><span>10秒戻る / 進む</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></div>
+  <div class="scrow"><span>30秒戻る / 進む</span><span class="keys"><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd></span></div>
+  <div class="scrow"><span>音量 上げる / 下げる</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span></div>
+  <div class="scrow"><span>次の曲</span><span class="keys"><kbd>N</kbd></span></div>
+  <div class="scrow"><span>前の曲</span><span class="keys"><kbd>P</kbd></span></div>
+  <div class="scrow"><span>お気に入り</span><span class="keys"><kbd>L</kbd></span></div>
+  <div class="scrow"><span>検索</span><span class="keys"><kbd>/</kbd></span></div>
+  <div class="scrow"><span>シャッフル</span><span class="keys"><kbd>S</kbd></span></div>
+  <div class="scrow"><span>リピート切替</span><span class="keys"><kbd>R</kbd></span></div>
+  <div class="scrow"><span>ミュート</span><span class="keys"><kbd>M</kbd></span></div>
+  <div class="scrow"><span>右パネル開閉</span><span class="keys"><kbd>Q</kbd></span></div>
+  <div class="scrow"><span>今日 / ライブラリ / 検索 / 記録（5で設定）</span><span class="keys"><kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="scrow"><span>この一覧</span><span class="keys"><kbd>?</kbd></span></div>
+ </div>
+ <div class="small" style="margin-top:18px">曲を右クリックでメニュー（次に再生・キューに追加・プレイリストに追加）。ファイルやフォルダは画面のどこにドロップしてもアップロードされる。</div>
+</div></div>
+<div id="dropOverlay"><div>
+ <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>
+ <div class="big">ドロップしてアップロード</div>
+ <div class="small">Drive専用フォルダ「Subriginal」へ送る（フォルダごと可）</div>
+</div></div>
+<div id="surfaceSleep" aria-hidden="true"><div id="sleepHint">1秒長押しで復帰</div></div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="auto" playsinline webkit-playsinline></audio><audio id="audio2" preload="none" playsinline webkit-playsinline></audio>
+
+<script src="auth/auth.js"></script><script src="auth/web.js"></script><script src="auth/capacitor.js"></script><script src="auth/electron.js"></script>
+<script src="app.js"></script></body></html>

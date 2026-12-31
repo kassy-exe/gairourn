@@ -1,0 +1,10 @@
+node_modules/
+android/www/
+android/android/
+desktop/app-web/
+desktop/dist/
+desktop/build/
+*.keystore
+*.jks
+.DS_Store
+package-lock.json
