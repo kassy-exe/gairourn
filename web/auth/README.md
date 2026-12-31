@@ -9,8 +9,8 @@ Capacitor 有無 → Electron ブリッジ有無 → Web。
 |---|---|---|
 | `auth.js` | 共通API（`window.SubAuth`）、セッション管理、PKCE共通部品、プラットフォーム判定 | 実装済み |
 | `web.js` | Web: Google Identity Services トークンクライアント | 実装済み |
-| `capacitor.js` | Android: Custom Tab + PKCE + カスタムスキーム、Keystore保存 | 実装済み（実機未検証） |
-| `electron.js` | デスクトップ: ループバック + PKCE、IPC契約 | 実装済み（実機未検証） |
+| `capacitor.js` | Android: Custom Tab + PKCE + カスタムスキーム、Keystore保存 | 実装済み |
+| `electron.js` | デスクトップ: ループバック + PKCE、IPC契約 | 実装済み |
 
 ## プラットフォーム別方針
 

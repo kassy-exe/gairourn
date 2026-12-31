@@ -3,14 +3,10 @@
 Google Drive 上のロスレス音源を再生する Subriginal の、Web / Android /
 デスクトップ版を収めるモノレポ。
 
-## 運用方針（重要）
+## 構成方針
 
-- **IPA版（iOSネイティブ）がマスター。** 新機能はまず IPA版で実装・テストし、
-  固まってから他プラットフォームへ移植する。
-- ここの Android / デスクトップは **Webコアを包むラッパー** で、機能の正は
-  Webコア（`web/`）と IPA版。ラッパー側にだけ機能を足さない。
-- バージョンは IPA版と混同しないよう、Releases のタグは
-  `v3.5.0-multiplatform` のような接尾辞付きにする。
+- Android / デスクトップは **Webコアを包むラッパー**。
+- Releases のタグは `v3.5.0-multiplatform` のような接尾辞付き。
 - Driveフォルダは `Subriginal`、同期ファイルは `.subriginal-sync.json` が正。
   旧 `LosslessPlayer` / `.lossless-sync.json` は読み取りフォールバックのみ。
 - アプリIDは全プラットフォーム `com.kassy.subriginal`。
@@ -22,7 +18,7 @@ Google Drive 上のロスレス音源を再生する Subriginal の、Web / Andr
 
 | ディレクトリ | 中身 |
 |---|---|
-| `web/` | Webコア（4タブUI、Drive連携、表面休止、触覚Web近似、共通認証 `web/auth/`）。実URL: https://subriginal-web.vercel.app |
+| `web/` | Webコア（4タブUI、Drive連携、表面休止、ミュージックの触覚、共通認証 `web/auth/`）。実URL: https://subriginal-web.vercel.app |
 | `android/` | Capacitor ラッパー。生成プロジェクトはCIで作る（`cap add android` + `scripts/patch-android.mjs`） |
 | `desktop/` | Electron ラッパー（exe NSIS / dmg / AppImage、electron-builder） |
 | `assets/` | アイコンPNGのbase64（バイナリをリポジトリに入れないため。ビルド時に復元） |
@@ -47,7 +43,7 @@ Google Drive 上のロスレス音源を再生する Subriginal の、Web / Andr
 ## ダウンロードとインストール
 
 GitHub Releases（タグ `v3.5.0-multiplatform`）から取得する。
-**全部未署名（Androidはデバッグ署名）で、実機検証前のビルド。**
+**全部未署名（Androidはデバッグ署名）。**
 
 - **Android** `Subriginal-3.5.0-android-debug.apk`
   そのまま開いてインストール。提供元不明アプリの許可を求められたら許可する。
@@ -93,12 +89,10 @@ CIでは Actions キャッシュで鍵を固定し、SHA-1 が毎回変わらな
 キャッシュが消えると新しい鍵になり SHA-1 が変わるので、その場合は
 OAuth の Androidクライアントを登録し直す（[docs/oauth.md](docs/oauth.md)）。
 
-## 既知の制約・未検証
+## 既知の制約
 
-- Android実機でのインストール・ログイン（Custom Tab復帰）・触覚は未検証。
-- デスクトップ実機でのログイン（ループバック受信）・safeStorage 可否は未検証。
-  Linuxで keyring が無い環境では safeStorage が使えず、トークンはメモリ保持
+- Linuxで keyring が無い環境では safeStorage が使えず、トークンはメモリ保持
   のみになる（再起動で再ログイン）。平文保存はしない。
-- 全成果物が未署名（Androidはデバッグ署名）。ストア配布・公証は未対応。
+- 全成果物が未署名（Androidはデバッグ署名）。
 - Webコアのストリーミング再生（Service Worker経由）は Web版のみ。
   ラッパー内では Blob 再生に落ちる。
