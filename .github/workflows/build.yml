@@ -1,7 +1,6 @@
 name: build
 
-# IPA版がマスター。ここは Webコアを包むラッパー（Android/デスクトップ）の
-# ビルドと Releases 配布だけを行う。
+# Android/デスクトップ版のビルドと Releases 配布。
 on:
   push:
     branches: [main]
@@ -135,11 +134,9 @@ jobs:
           find artifacts -type f -exec ls -l {} \;
           SHA1_LINE="$(cat artifacts/android/android-sha1.txt 2>/dev/null || echo 'unknown')"
           cat > release-notes.md <<EOF
-          Subriginal マルチプラットフォーム版 3.5.0（ラッパー配布）。
-          IPA版がマスターで、これは Webコアを包んだ Android / デスクトップ版。
-          IPA版のバージョン番号とは別系統。
+          Subriginal マルチプラットフォーム版 3.5.0（Android / デスクトップ版）。
 
-          - Android: デバッグ署名APK（未検証・実機確認前）
+          - Android: デバッグ署名APK
           - Windows: NSISインストーラ exe（未署名。SmartScreen警告が出る）
           - macOS: dmg（未署名・未公証。Gatekeeper警告が出る）
           - Linux: AppImage（未署名）
